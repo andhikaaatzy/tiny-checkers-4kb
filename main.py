@@ -13,7 +13,7 @@ for i in I:
    k+=1
 M=((2,3),(0,1));K=(0,1,2,3);P=(7,0)
 Q=[chr(97+((i&3)*2+((i>>2)&1)))+str((i>>2)+1) for i in I]
-V=(0,100,175,-100,-175)
+V=(0,100,185,-100,-185)
 S=[[0]*32 for _ in I]
 for i in I:
  r,a=i>>2,i&3;f=a*2+(r&1)
@@ -21,7 +21,7 @@ for i in I:
  S[1][i]=S[3][i]=m;S[2][i]=S[4][i]=8*min(2,min(r,7-r))+5*min(2,min(f,7-f))
 R=Random(20191201)
 Z=[[R.getrandbits(64) for _ in I] for _ in I]
-B=bytearray(32);G=[0]*2;T={};ST=[];Y=100000;ND=0;BD=9000
+B=bytearray(32);G=[0]*2;T={};ST=[];Y=100000;ND=0;BD=10500
 def ps(p):
  G[0]=G[1]=0
  for i in range(32):
