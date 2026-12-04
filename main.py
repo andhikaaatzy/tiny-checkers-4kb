@@ -79,16 +79,30 @@ def um():
  f,p,l,n,r=ST.pop();G[0]-=V[n]+S[n][l];G[1]^=Z[n][l];B[l]=0
  for j,q in r:B[j]=q;G[0]+=V[q]+S[q][j];G[1]^=Z[q][j]
  B[f]=p;G[0]+=V[p]+S[p][f];G[1]^=Z[p][f]
+def hc(s):
+ lo,hi=(1,2) if s<1 else (3,4);el,eh=(3,4) if s<1 else (1,2);dm=M[s]
+ for i in I:
+  p=B[i]
+  if p<lo or p>hi:continue
+  for d in K if p&1==0 else dm:
+   j=N[i][d]
+   if j>=0 and el<=B[j]<=eh:
+    l=N[j][d]
+    if l>=0 and not B[l]:return 1
+ return 0
 def ab(s,d,al,be,nc,pl):
  global ND
  ND+=1
  if ND>BD:raise Exception
  if nc>39:return 0
- mv=gn(s)
- if not mv:return -Y+pl
- if d<1 and not mv[0][2]:
-  v=G[0] if s<1 else -G[0]
-  return v*(40-nc)//40 if nc>20 and v>0 else v
+ if d<1:
+  if not hc(s):
+   v=G[0] if s<1 else -G[0]
+   return v*(40-nc)//40 if nc>20 and v>0 else v
+  mv=gn(s,1)
+ else:
+  mv=gn(s)
+  if not mv:return -Y+pl
  k=G[1]^(1 if s else 0);e=T.get(k);pv=None
  if e:
   if e[0]>=d:
